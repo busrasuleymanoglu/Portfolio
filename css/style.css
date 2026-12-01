@@ -1209,7 +1209,9 @@ button:focus-visible {
     }
 
     .work-grid,
-    .certs-grid,
+    .certs-grid {
+        grid-template-columns: 1fr;
+    }
 
     .head-note {
         display: none;
