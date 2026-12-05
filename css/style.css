@@ -286,12 +286,40 @@ button:focus-visible {
     align-items: center;
 }
 
-.hero-monogram {
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: clamp(110px, 14vw, 190px);
-    line-height: 1;
-    color: var(--paper-light);
+/* Neural network drawing inside the circle */
+.hero-net {
+    width: 66%;
+    height: 66%;
+}
+
+.hero-net .net-links line {
+    stroke: var(--paper-light);
+    stroke-width: 1.2;
+    opacity: 0.55;
+}
+
+.hero-net .net-nodes circle {
+    fill: var(--paper-light);
+}
+
+.hero-net .net-nodes circle.hot {
+    fill: var(--accent);
+}
+
+/* the wine "signal" moving through the network */
+.hero-net .net-signal {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 14 10;
+    animation: signal 2.4s linear infinite;
+}
+
+@keyframes signal {
+    to {
+        stroke-dashoffset: -48;
+    }
 }
 
 .badge {
