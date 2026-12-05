@@ -286,24 +286,11 @@ button:focus-visible {
     align-items: center;
 }
 
-/* Neural network drawing inside the circle */
-.hero-net {
-    width: 66%;
-    height: 66%;
-}
-
-.hero-net .net-links line {
-    stroke: var(--paper-light);
-    stroke-width: 1.2;
-    opacity: 0.55;
-}
-
-.hero-net .net-nodes circle {
-    fill: var(--paper-light);
-}
-
-.hero-net .net-nodes circle.hot {
-    fill: var(--accent);
+/* AI chip drawing inside the circle */
+.hero-ai {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
 }
 
 /* the wine "signal" moving through the network */
