@@ -259,3 +259,42 @@ if (aiCanvas) {
         start();
     }
 }
+// ---- Band: drifts slowly, speeds up and leans as you scroll ----
+const marquee = document.querySelector('.marquee');
+
+if (marquee && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const tracks = marquee.querySelectorAll('.marquee-track');
+    let x = 0;            // how far the text has moved
+    let direction = 1;    // 1 = moving left (scrolling down), -1 = moving right
+    let boost = 0;        // extra speed from scrolling
+    let lastY = window.scrollY;
+
+    window.addEventListener('scroll', () => {
+        const dy = window.scrollY - lastY;
+        lastY = window.scrollY;
+        if (dy !== 0) {
+            direction = dy > 0 ? 1 : -1;
+            boost += Math.min(Math.abs(dy), 80) * 0.12;
+        }
+    }, { passive: true });
+
+    function moveBand() {
+        const width = tracks[0].offsetWidth;
+        const speed = (0.4 + boost) * direction;
+
+        x -= speed;
+        if (x <= -width) x += width;   // loop seamlessly
+        if (x > 0) x -= width;
+
+        boost *= 0.92;                 // calm down after scrolling stops
+
+        const lean = Math.max(-12, Math.min(12, speed * 1.6));
+        tracks.forEach(track => {
+            track.style.transform = `translateX(${x}px) skewX(${lean}deg)`;
+        });
+
+        requestAnimationFrame(moveBand);
+    }
+
+    requestAnimationFrame(moveBand);
+}
