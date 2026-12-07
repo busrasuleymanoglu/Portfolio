@@ -341,34 +341,63 @@ button:focus-visible {
 }
 
 
-/* ---------- Strip ---------- */
+/* ---------- Strip: highlights scrolling sideways ---------- */
 .strip {
     border-top: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
-    background-color: var(--paper-light);
+    background-color: var(--charcoal);
+    color: var(--paper);
+    overflow: hidden;
 }
 
-.strip ul {
+.marquee {
     display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 10px 18px;
-    padding: 18px 0;
+    /* soft fade on both edges */
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
 }
 
-.strip li {
+.marquee-track {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 28px;
+    padding: 20px 28px 20px 0;
+    animation: marquee 32s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+.marquee-track li {
     display: flex;
     align-items: center;
-    gap: 18px;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
+    gap: 28px;
+    white-space: nowrap;
+    font-family: var(--serif);
+    font-size: 22px;
 }
 
-.strip li + li::before {
-    content: "\2022";
-    color: var(--stone);
+/* every other item in italic, for rhythm */
+.marquee-track li:nth-child(even) {
+    font-style: italic;
+    color: var(--taupe);
+}
+
+/* wine sparkle between items */
+.marquee-track li::after {
+    content: "\2726";
+    font-family: var(--sans);
+    font-style: normal;
+    font-size: 13px;
+    color: var(--accent-soft);
+}
+
+@keyframes marquee {
+    to {
+        transform: translateX(-100%);
+    }
 }
 
 
@@ -1214,13 +1243,8 @@ button:focus-visible {
         font-size: 16px;
     }
 
-    .strip ul {
-        justify-content: center;
-        gap: 8px 18px;
-    }
-
-    .strip li + li::before {
-        display: none;
+      .marquee-track li {
+        font-size: 18px;
     }
 
     .work-grid,
