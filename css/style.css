@@ -1400,17 +1400,28 @@ body {
 }
  
 /* Project mock screens stay light, like real screenshots */
+/* Project mock screens: dark glass with glowing line art */
 .mock {
-    --paper: #EDE5DC;
-    --paper-light: #F6F1EB;
-    --charcoal: #1F1E1C;
-    --ink: #1F1E1C;
-    --line: #D6C9BB;
-    --muted: #6E645B;
-    --stone: #A39484;
-    --accent: #7B2D3B;
-    background-color: var(--paper);
+    --paper: #1E1824;
+    --paper-light: #2A2230;
+    --charcoal: #EDE5DC;
+    --ink: #EDE5DC;
+    --line: rgba(237, 229, 220, 0.14);
+    --muted: #A39A93;
+    --stone: #8C8079;
+    --taupe: #C8B6A4;
+    --accent: #C25A70;
+    background:
+        radial-gradient(circle at 80% 20%, rgba(158, 59, 79, 0.25), transparent 60%),
+        var(--paper);
     color: var(--ink);
+    border: 1px solid var(--line);
+    box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.35);
+}
+
+/* readable text on the filled steps in the car repair mock */
+.mock .repair-steps li.done {
+    color: #1F1E1C;
 }
  
 /* Certificates */
