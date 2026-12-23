@@ -1300,3 +1300,135 @@ button:focus-visible {
 .project:hover::after {
     opacity: 1;
 }
+
+/* =========================================================
+   AI THEME (dark) — everything below overrides the beige look.
+   To go back to beige, delete from here to the end of the file.
+   ========================================================= */
+:root {
+    --paper: #141018;          /* page background: plum-black */
+    --paper-light: #1B1621;    /* slightly lighter panels */
+    --taupe: #C8B6A4;
+    --stone: #8C8079;
+    --charcoal: #0E0B12;       /* darkest band */
+    --charcoal-2: #221C28;
+    --ink: #EDE5DC;            /* main text: your old beige */
+    --muted: #A39A93;
+    --line: rgba(237, 229, 220, 0.12);
+    --accent: #9E3B4F;         /* wine, a little brighter for dark */
+    --accent-soft: #E3A9B4;
+}
+ 
+/* Background: faint dot grid + soft wine glows */
+body {
+    background-color: var(--paper);
+    background-image:
+        radial-gradient(circle at 85% 8%, rgba(158, 59, 79, 0.28), transparent 38%),
+        radial-gradient(circle at 5% 55%, rgba(158, 59, 79, 0.12), transparent 35%),
+        radial-gradient(rgba(237, 229, 220, 0.09) 1px, transparent 1.4px);
+    background-size: 100% 100%, 100% 100%, 26px 26px;
+    background-attachment: fixed;
+}
+ 
+.navbar {
+    background-color: rgba(20, 16, 24, 0.78);
+}
+ 
+/* Buttons */
+.btn-dark {
+    background-color: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+}
+ 
+.btn-dark:hover {
+    background-color: var(--accent-soft);
+    border-color: var(--accent-soft);
+}
+ 
+.btn-line:hover {
+    background-color: var(--ink);
+    color: var(--paper);
+}
+ 
+/* Hero circle: glassy dark disc with a wine glow */
+.hero-circle {
+    background:
+        radial-gradient(circle at 50% 45%, rgba(158, 59, 79, 0.35), transparent 65%),
+        rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--line);
+    box-shadow: 0 0 80px rgba(158, 59, 79, 0.25), inset 0 0 60px rgba(0, 0, 0, 0.35);
+}
+ 
+.badge text {
+    fill: #F6F1EB;
+}
+ 
+/* Sections */
+.coursework {
+    background-color: rgba(255, 255, 255, 0.02);
+}
+ 
+.about-text p:not(.about-heading) {
+    color: #CFC6BE;
+}
+ 
+.icon {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--line);
+    color: var(--accent-soft);
+}
+ 
+.journey h3 em,
+.journey li.current .step {
+    color: #F6F1EB;
+}
+ 
+.journey li.current .step {
+    box-shadow: 0 0 24px rgba(158, 59, 79, 0.6);
+}
+ 
+/* Dark bands (projects + sliding text) */
+.work,
+.strip {
+    background-color: rgba(10, 8, 13, 0.65);
+    color: var(--ink);
+}
+ 
+.project {
+    background-color: rgba(255, 255, 255, 0.025);
+}
+ 
+/* Project mock screens stay light, like real screenshots */
+.mock {
+    --paper: #EDE5DC;
+    --paper-light: #F6F1EB;
+    --charcoal: #1F1E1C;
+    --ink: #1F1E1C;
+    --line: #D6C9BB;
+    --muted: #6E645B;
+    --stone: #A39484;
+    --accent: #7B2D3B;
+    background-color: var(--paper);
+    color: var(--ink);
+}
+ 
+/* Certificates */
+.cert-thumb {
+    background-color: rgba(255, 255, 255, 0.04);
+}
+ 
+.cert-links a {
+    border-bottom-color: var(--accent-soft);
+}
+ 
+/* Footer */
+.footer {
+    background-color: var(--charcoal);
+    border-top: 1px solid var(--line);
+}
+ 
+/* Brighter wine for "Busra" so it stands out on the dark background */
+.hero h1 em {
+    color: #C25A70;
+}
